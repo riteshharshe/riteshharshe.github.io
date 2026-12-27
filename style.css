@@ -1,14 +1,41 @@
 /* Shared styles for every page */
 
+/* ---------- Theme colours ---------- */
+
+:root{
+    color-scheme:light;
+    --page:#f4f4f4;
+    --text:#333;
+    --heading:#333;
+    --muted:#666;
+    --link:#0366d6;
+    --card:white;
+    --card-border:#d9d9d9;
+    --footer:#24292e;
+}
+
+:root[data-theme="dark"]{
+    color-scheme:dark;
+    --page:#181c20;
+    --text:#bcc3ca;
+    --heading:#ffffff;
+    --muted:#a3abb3;
+    --link:#6cb0ff;
+    --card:#21262c;
+    --card-border:#363d45;
+    --footer:#101316;
+}
+
 *{
     box-sizing:border-box;
 }
 
 body{
+    position:relative;
     margin:0;
     font-family:"Geist", Arial, sans-serif;
-    background:#f4f4f4;
-    color:#333;
+    background:var(--page);
+    color:var(--text);
     line-height:1.7;
 
     display:flex;
@@ -17,7 +44,7 @@ body{
 }
 
 a{
-    color:#0366d6;
+    color:var(--link);
     text-decoration:none;
     font-weight:600;
 }
@@ -32,6 +59,10 @@ h1{
     line-height:1.3;
     text-align:center;
     margin:0 0 30px;
+}
+
+h2{
+    color:var(--heading);
 }
 
 /* ---------- Header and navbar ---------- */
@@ -67,6 +98,41 @@ header{
 /* Highlight the page being viewed */
 .navbar a[aria-current="page"]{
     background:rgba(255,255,255,0.2);
+}
+
+/* Light/dark switch, added by theme.js */
+
+.theme-toggle{
+    position:absolute;
+    top:24px;
+    right:24px;
+    width:40px;
+    height:40px;
+    padding:10px;
+    border:0;
+    border-radius:50%;
+    background:rgba(255,255,255,0.15);
+    color:white;
+    cursor:pointer;
+}
+
+.theme-toggle:hover{
+    background:rgba(255,255,255,0.3);
+}
+
+.theme-toggle svg{
+    display:block;
+    width:20px;
+    height:20px;
+}
+
+.theme-toggle .sun,
+[data-theme="dark"] .theme-toggle .moon{
+    display:none;
+}
+
+[data-theme="dark"] .theme-toggle .sun{
+    display:block;
 }
 
 /* Homepage header, with photo */
@@ -167,8 +233,8 @@ main h1{
 /* ---------- Paper cards ---------- */
 
 .paper-card{
-    background:white;
-    border:1px solid #d9d9d9;
+    background:var(--card);
+    border:1px solid var(--card-border);
     border-radius:10px;
     padding:24px;
     margin-bottom:28px;
@@ -206,7 +272,7 @@ main h1{
 }
 
 .paper-authors{
-    color:#666;
+    color:var(--muted);
     margin-bottom:12px;
 }
 
@@ -220,10 +286,48 @@ main h1{
     gap:18px;
 }
 
+/* ---------- Icons for external links ---------- */
+
+/* Add class="icon icon-NAME" to a link; the icon takes the link's colour */
+
+.icon{
+    white-space:nowrap;
+}
+
+.icon::before{
+    content:"";
+    display:inline-block;
+    width:1.1em;
+    height:1.1em;
+    margin-right:0.4em;
+    vertical-align:-0.18em;
+    background:currentColor;
+    -webkit-mask:var(--icon) center / contain no-repeat;
+    mask:var(--icon) center / contain no-repeat;
+}
+
+.icon-arxiv{ --icon:url('https://cdn.jsdelivr.net/npm/simple-icons@13/icons/arxiv.svg'); }
+.icon-doi{ --icon:url('https://cdn.jsdelivr.net/npm/simple-icons@13/icons/doi.svg'); }
+.icon-scholar{ --icon:url('https://cdn.jsdelivr.net/npm/simple-icons@13/icons/googlescholar.svg'); }
+.icon-orcid{ --icon:url('https://cdn.jsdelivr.net/npm/simple-icons@13/icons/orcid.svg'); }
+.icon-linkedin{ --icon:url('https://cdn.jsdelivr.net/npm/simple-icons@13/icons/linkedin.svg'); }
+.icon-inspire{ --icon:url('https://cdn.jsdelivr.net/gh/jpswalsh/academicons@v1.9.4/svg/inspire.svg'); }
+
+/* ICTS only provides a colour image, so it is shown as is */
+.icon-icts::before{
+    background:url('https://www.icts.res.in/sites/default/files/icts-favicon.png') center / contain no-repeat;
+    -webkit-mask:none;
+    mask:none;
+}
+
+[data-theme="dark"] .icon-icts::before{
+    filter:brightness(2.2);
+}
+
 /* ---------- Footer ---------- */
 
 footer{
-    background:#24292e;
+    background:var(--footer);
     color:white;
     text-align:center;
     padding:15px;
@@ -232,6 +336,13 @@ footer{
 /* ---------- Tablets and phones ---------- */
 
 @media (max-width:768px){
+
+    /* No room beside the navbar, so the switch sits in the footer */
+    .theme-toggle{
+        top:auto;
+        bottom:9px;
+        right:12px;
+    }
 
     header{
         padding:20px 15px;
