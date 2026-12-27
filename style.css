@@ -184,14 +184,16 @@ main h1{
 }
 
 .intro{
-    text-align:left;
+    text-align:justify;
     font-size:17px;
 }
 
-/* Clean edges on larger screens; phones stay left-aligned to avoid wide gaps */
-@media (min-width:769px){
+/* Phones: hyphenate long words so justified lines don't get wide gaps */
+@media (max-width:768px){
     .intro{
-        text-align:justify;
+        -webkit-hyphens:auto;
+        hyphens:auto;
+        hyphenate-limit-chars:8 4 4;
     }
 }
 
