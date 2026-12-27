@@ -52,7 +52,7 @@ header{
     padding:0;
     display:flex;
     justify-content:center;
-    gap:40px;
+    gap:12px;
     flex-wrap:wrap;
 }
 
@@ -60,6 +60,13 @@ header{
     color:white;
     font-size:1.05rem;
     font-weight:500;
+    padding:6px 14px;
+    border-radius:999px;
+}
+
+/* Highlight the page being viewed */
+.navbar a[aria-current="page"]{
+    background:rgba(255,255,255,0.2);
 }
 
 /* Homepage header, with photo */
@@ -77,6 +84,12 @@ header{
     margin:10px 0 0;
 }
 
+.tagline{
+    margin:2px 0 0;
+    color:rgba(255,255,255,0.85);
+    text-wrap:balance;
+}
+
 /* ---------- Main content ---------- */
 
 main{
@@ -90,6 +103,18 @@ main{
 /* Narrower text column on the homepage */
 .home-header + main{
     max-width:720px;
+}
+
+/* Page titles repeat the navbar, so they are hidden from view
+   but kept for search engines and screen readers */
+main h1{
+    position:absolute;
+    width:1px;
+    height:1px;
+    margin:-1px;
+    overflow:hidden;
+    clip-path:inset(50%);
+    white-space:nowrap;
 }
 
 .intro{
@@ -206,12 +231,11 @@ footer{
     }
 
     .navbar ul{
-        gap:8px 12px;
+        gap:8px;
     }
 
     .navbar a{
         font-size:0.95rem;
-        padding:10px 14px;
     }
 
     main{
@@ -247,7 +271,7 @@ footer{
 @media (max-width:480px){
 
     header{
-        padding:15px 12px;
+        padding:15px 4px;
     }
 
     .home-header img{
@@ -263,11 +287,11 @@ footer{
     }
 
     .navbar ul{
-        gap:6px 14px;
+        gap:6px 0;
     }
 
     .navbar a{
-        padding:12px 2px;
+        padding:6px 7px;
     }
 
     .intro + ul{
