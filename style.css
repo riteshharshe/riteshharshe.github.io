@@ -313,9 +313,10 @@ main h1{
 .icon-linkedin{ --icon:url('https://cdn.jsdelivr.net/npm/simple-icons@13/icons/linkedin.svg'); }
 .icon-inspire{ --icon:url('https://cdn.jsdelivr.net/gh/jpswalsh/academicons@v1.9.4/svg/inspire.svg'); }
 
-/* ICTS only provides a colour image, so it is shown as is */
+/* ICTS only provides a colour image, so it is shown as is. Keep it hosted here:
+   loading it from icts.res.in triggers a local network prompt inside ICTS */
 .icon-icts::before{
-    background:url('https://www.icts.res.in/sites/default/files/icts-favicon.png') center / contain no-repeat;
+    background:url('assets/icts-logo.png') center / contain no-repeat;
     -webkit-mask:none;
     mask:none;
 }
