@@ -6,223 +6,27 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Ritesh Harshe | Homepage</title>
 
+    <meta name="description" content="Ritesh Harshe is a PhD scholar at ICTS-TIFR, Bangalore, working in gravitational-wave data analysis and gravitational-wave lensing.">
     <meta name="author" content="Ritesh Harshe">
     <meta name="application-name" content="Ritesh Harshe">
+    <meta property="og:type" content="website">
     <meta property="og:site_name" content="Ritesh Harshe">
     <meta property="og:title" content="Ritesh Harshe | Homepage">
+    <meta property="og:description" content="Ritesh Harshe is a PhD scholar at ICTS-TIFR, Bangalore, working in gravitational-wave data analysis and gravitational-wave lensing.">
+    <meta property="og:url" content="https://riteshharshe.github.io/">
+    <meta property="og:image" content="https://riteshharshe.github.io/assets/profile.jpg">
 
-    <link rel="icon" href="assets/chatgpt_bbh_merger.ico">
-    <link rel="shortcut icon" href="assets/chatgpt_bbh_merger.ico" type="image/x-icon">
+    <link rel="icon" href="assets/chatgpt_bbh_merger.ico" type="image/x-icon">
 
-    <style>
-
-        *{
-            box-sizing:border-box;
-        }
-
-        body{
-            margin:0;
-            font-family:Arial,sans-serif;
-            background:#f4f4f4;
-            color:#333;
-            line-height:1.7;
-
-            display:flex;
-            flex-direction:column;
-            min-height:100vh;
-        }
-
-        header{
-            background:linear-gradient(rgba(36, 41, 46, 0.85), rgba(36, 41, 46, 0.85)), url('assets/flowers.jpeg');
-            background-size:cover;
-            background-position:center;
-            background-attachment:fixed;
-            color:white;
-            padding:30px 20px;
-            text-align:center;
-            font-family: "Geist", sans-serif;
-        }
-
-        header img{
-            width:230px;
-            height:230px;
-            border-radius:50%;
-            object-fit:cover;
-            border:3px solid rgba(255,255,255,0.25);
-            margin-top:20px;
-        }
-
-        .navbar ul{
-            list-style:none;
-            margin:0;
-            padding:0;
-            display:flex;
-            justify-content:center;
-            gap:40px;
-            flex-wrap:wrap;
-        }
-
-        .navbar a{
-            color:white;
-            text-decoration:none;
-            font-size:1.05rem;
-            font-weight:500;
-        }
-
-        .navbar a:hover{
-            text-decoration:underline;
-        }
-
-        main{
-            max-width:900px;
-            margin:40px auto;
-            padding:0 20px;
-
-            flex:1;
-        }
-
-        .intro{
-            text-align:justify;
-            font-family: "Geist", sans-serif;
-            font-size:17px;
-        }
-
-        a{
-            color:#0366d6;
-            text-decoration:none;
-            font-weight:600;
-        }
-
-        a:hover{
-            text-decoration:underline;
-        }
-
-        .ext_links{
-            text-align:center;
-            font-family: "Geist", sans-serif;
-        }
-
-        .ext_links ul{
-            list-style:none;
-            display:flex;
-            justify-content:center;
-            flex-wrap:wrap;
-            gap:18px 35px;
-            margin-top:50px;
-            padding:0;
-        }
-
-        footer{
-            background:#24292e;
-            color:white;
-            text-align:center;
-            padding:15px;
-            font-family: "Geist", sans-serif;
-        }
-
-        /* ---------------------------- */
-        /* ---------- Mobile ---------- */
-        /* ---------------------------- */
-
-        @media (max-width:768px){
-
-            header{
-                padding:20px 15px;
-            }
-
-            header img{
-                width:180px;
-                height:180px;
-                margin-top:15px;
-            }
-
-            a{
-                color:#0366d6;
-                text-decoration:none;
-                font-weight:600;
-            }
-
-            .navbar ul{
-                gap:8px 12px;
-            }
-
-            .navbar a{
-                font-size:0.95rem;
-                font-weight:500;
-                padding:10px 14px;
-            }
-
-            main{
-                margin:25px auto;
-                padding:0 16px;
-            }
-
-            .intro{
-                text-align:justify;
-                font-size:16px;
-            }
-
-            .ext_links ul{
-                gap:12px 18px;
-            }
-
-        }
-
-        /* Small phones (< 480px) */
-        @media (max-width:480px){
-
-            header{
-                padding:15px 12px;
-            }
-
-            header img{
-                width:140px;
-                height:140px;
-                margin-top:10px;
-                border:2px solid rgba(255,255,255,0.25);
-            }
-
-            .navbar ul{
-                gap:6px 10px;
-                flex-direction:row;
-                column-gap:14px;
-            }
-
-            .navbar a{
-                font-size:0.95rem;
-                padding:12px 2px;
-                text-align:center;
-                width:100%;
-            }
-
-            main{
-                margin:20px auto;
-                padding:0 12px;
-            }
-
-            .intro{
-                font-size:15px;
-                line-height:1.6;
-            }
-
-            .ext_links ul{
-                gap:10px 16px;
-                margin-top:30px;
-            }
-
-            .ext_links ul li{
-                flex:1 1 auto;
-            }
-
-        }
-
-    </style>
-
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400..700&display=swap">
+    <link rel="stylesheet" href="style.css">
 </head>
 
 <body>
 
-<header>
+<header class="home-header">
 
     <nav class="navbar">
         <ul>
@@ -234,7 +38,9 @@
         </ul>
     </nav>
 
-    <img src="assets/me.JPG" alt="Ritesh Harshe">
+    <img src="assets/profile.jpg" alt="Ritesh Harshe" width="180" height="180">
+
+    <h1>Ritesh Harshe</h1>
 
 </header>
 
@@ -243,7 +49,7 @@
     <div class="ext_links">
 
         <p class="intro">
-            Hi! My name is Ritesh Harshe. I am a PhD scholar at the
+            I am a PhD scholar at the
             International Centre for Theoretical Sciences, Tata Institute of Fundamental Research
             (<a href="https://www.icts.res.in" target="_blank" rel="noopener">ICTS-TIFR</a>), Bangalore. 
             My principal advisor at ICTS is 
