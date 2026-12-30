@@ -23,6 +23,7 @@
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400..700&display=swap">
     <link rel="stylesheet" href="style.css">
     <script src="theme.js"></script>
+    <script src="contact.js"></script>
 </head>
 
 <body>
@@ -67,6 +68,32 @@
         </a>
 
     </p>
+
+    <form class="contact-form" action="https://formspree.io/f/xoewrgdy" method="POST">
+
+        <h2>Send me a message</h2>
+
+        <label for="name">Name <span class="optional">(optional)</span></label>
+        <input id="name" name="name" type="text" autocomplete="name" maxlength="100">
+
+        <label for="email">Your email <span class="optional">(so I can reply, optional)</span></label>
+        <input id="email" name="email" type="email" autocomplete="email" maxlength="200">
+
+        <label for="message">Message</label>
+        <textarea id="message" name="message" rows="6" maxlength="5000" required></textarea>
+
+        <input type="hidden" name="_subject" value="New message from your website">
+
+        <!-- Hidden from people; spam bots fill it in and get filtered out -->
+        <input class="form-trap" name="_gotcha" type="text" tabindex="-1" autocomplete="off" aria-hidden="true">
+
+        <button type="submit">Send</button>
+
+        <p class="form-status" role="status"></p>
+
+        <p class="form-note">Messages are delivered through Formspree.</p>
+
+    </form>
 
 </main>
 

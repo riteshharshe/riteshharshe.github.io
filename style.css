@@ -11,6 +11,8 @@
     --link:#0366d6;
     --card:white;
     --card-border:#d9d9d9;
+    --field-border:#8a9199;
+    --error:#b3261e;
     --footer:#24292e;
 }
 
@@ -23,6 +25,8 @@
     --link:#6cb0ff;
     --card:#21262c;
     --card-border:#363d45;
+    --field-border:#6b757f;
+    --error:#ff9b93;
     --footer:#101316;
 }
 
@@ -227,9 +231,102 @@ main h1{
 }
 
 .contact-info{
-    width:fit-content;
+    max-width:480px;
     margin:0 auto;
     overflow-wrap:anywhere;
+}
+
+/* ---------- Contact form ---------- */
+
+.contact-form{
+    max-width:480px;
+    margin:36px auto 0;
+}
+
+.contact-form h2{
+    font-size:1.25rem;
+    line-height:1.3;
+    margin:0 0 14px;
+}
+
+.contact-form label{
+    display:block;
+    margin-bottom:4px;
+    font-weight:500;
+}
+
+.contact-form .optional{
+    color:var(--muted);
+    font-size:0.9rem;
+    font-weight:400;
+}
+
+.contact-form input,
+.contact-form textarea{
+    display:block;
+    width:100%;
+    margin-bottom:16px;
+    padding:10px 12px;
+    border:1px solid var(--field-border);
+    border-radius:8px;
+    background:var(--card);
+    color:var(--text);
+    font:inherit;
+    font-size:16px;
+}
+
+.contact-form textarea{
+    resize:vertical;
+}
+
+.contact-form input:focus-visible,
+.contact-form textarea:focus-visible,
+.contact-form button:focus-visible{
+    outline:2px solid var(--link);
+    outline-offset:1px;
+}
+
+.contact-form .form-trap{
+    display:none;
+}
+
+.contact-form button{
+    padding:10px 28px;
+    border:0;
+    border-radius:999px;
+    background:#0366d6;
+    color:white;
+    font:inherit;
+    font-weight:600;
+    cursor:pointer;
+}
+
+.contact-form button:hover{
+    background:#0256b4;
+}
+
+.contact-form button:disabled{
+    opacity:0.6;
+    cursor:default;
+}
+
+.form-status{
+    margin:12px 0 0;
+    font-weight:500;
+}
+
+.form-status:empty{
+    display:none;
+}
+
+.form-status.error{
+    color:var(--error);
+}
+
+.form-note{
+    margin:12px 0 0;
+    color:var(--muted);
+    font-size:0.9rem;
 }
 
 /* ---------- Paper cards ---------- */
