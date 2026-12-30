@@ -21,9 +21,10 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400..700&display=swap">
-    <link rel="stylesheet" href="style.css">
-    <script src="theme.js"></script>
-    <script src="contact.js"></script>
+    <!-- Raise v= whenever the CSS or JS changes, so browsers fetch the new version -->
+    <link rel="stylesheet" href="style.css?v=1">
+    <script src="theme.js?v=1"></script>
+    <script src="contact.js?v=1"></script>
 </head>
 
 <body>
@@ -85,7 +86,7 @@
         <input type="hidden" name="_subject" value="New message from your website">
 
         <!-- Hidden from people; spam bots fill it in and get filtered out -->
-        <input class="form-trap" name="_gotcha" type="text" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <input class="form-trap" style="display:none" name="_gotcha" type="text" tabindex="-1" autocomplete="off" aria-hidden="true">
 
         <button type="submit">Send</button>
 
